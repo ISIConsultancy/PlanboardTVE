@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TVE Admin Planboard</title>
+  <link href="css/style.css" rel="stylesheet" />
+
+  <!-- FullCalendar core + interaction -->
+  <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.19/index.global.min.js'></script>
+  <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/interaction@6.1.19/index.global.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/core/locales/nl.global.js"></script>
+</head>
+<body>
+  <!-- Top bar -->
+  <div class="top-bar">
+    <div class="left-top-bar">
+      <span id="username">Admin</span>    
+    </div>
+
+    <div class="logowrapper">
+    <a href="https://tve.nl/"> <img src="images/tve-logo.svg" alt="TVE Logo" class="TVE-logo"></a>
+    </div>
+
+    <div class="right-top-bar">
+      <p class="titlePB">planboard 1.0</p>
+      <button id="logoutBtn">Logout</button>
+    </div>
+  </div>
+
+  <div id="admin-container">
+    <!-- Sidebar for unplanned orders -->
+    <div id="sidebar">
+      <h3>Ongeplande Orders</h3>
+      <div id="unplannedOrders"></div>
+    </div>
+
+    <!-- Main content: filters + calendar -->
+    <div id="calendar-container">
+      <div class="filters">
+        <label>Afdeling:
+          <select id="filterDevice">
+            <option value="">Alles</option>
+            <option value="STUDIO">STUDIO</option>
+            <option value="MACHINE">MACHINE</option>
+          </select>
+        </label>
+
+        <label>Werknemer:
+          <select id="filterEmployee">
+            <option value="">Alles</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="calendar"></div>
+    </div>
+  </div>
+
+<!-- Event Modal -->
+<div id="eventModal" class="modal hidden">
+  <div class="modal-content">
+    <span id="closeModalBtn" class="close">&times;</span>
+    <h2>Edit Event</h2>
+
+    <div class="modal-field">
+      <label for="modalTitle"><strong>Title:</strong></label>
+      <input type="text" id="modalTitle" />
+    </div>
+
+    <div class="modal-field">
+      <label for="modalDevice"><strong>Device:</strong></label>
+      <input type="text" id="modalDevice" />
+    </div>
+
+    <div class="modal-field">
+      <label for="modalNotes"><strong>Notes:</strong></label>
+      <textarea id="modalNotes" rows="3"></textarea>
+    </div>
+
+    <div class="modal-field">
+      <label for="modalColor"><strong>Color:</strong></label>
+      <input type="color" id="modalColor" />
+    </div>
+
+    <div class="modal-field">
+      <label for="modalEmployee"><strong>Assign Employee:</strong></label>
+      <select id="modalEmployee">
+        <option value="">None</option>
+      </select>
+    </div>
+
+    <div class="modal-buttons">
+      <button id="saveEventBtn" class="btn btn-primary">Save</button>
+      <button id="modalUnplanBtn" class="btn btn-warning">Unplan</button>
+      <button id="modalDeleteBtn" class="btn btn-danger">Delete</button>
+      <button id="cancelModalBtn" class="btn">Cancel</button>
+    </div>
+  </div>
+</div>
+
+  <!-- Load admin.js as module -->
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

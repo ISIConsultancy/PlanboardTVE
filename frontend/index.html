@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TVE Planboard</title>
+     <link href="css/main.css" rel="stylesheet" />
+    <!-- FullCalendar -->
+  <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.19/index.global.min.js'></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fullcalendar/core/locales/nl.global.js"></script>
+
+<!-- Socket.io client -->
+<script type="module" src="js/main.js"></script>
+
+</head>
+<body>
+<!-- Top bar -->
+  <div class="top-bar">
+    <div class="left-top-bar">
+      <span id="username">Ingelogd als:
+      </span>    
+    </div>
+
+    <div class="logowrapper">
+    <a href="https://tve.nl/"> <img src="images/tve-logo.svg" alt="TVE Logo" class="TVE-logo"></a>
+    </div>
+
+    <div class="right-top-bar">
+      <p class="titlePB">planboard 1.0</p>
+      <button id="logoutBtn">Logout</button>
+    </div>
+  </div>
+ <div id="admin-container">
+<div id="calendar-container">
+  <div id="calendar"></div>
+  </div>
+</div>
+</body>
+</html>
